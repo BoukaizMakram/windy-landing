@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windy — Skin Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #ECEAE6;
+      --white:     #FFFFFF;
+      --rose:      #5C2D3E;
+      --rose-mid:  #8C4F63;
+      --rose-pale: #F0DDE3;
+      --blush:     #E8CDD5;
+      --text:      #1A1218;
+      --text-soft: #7A6C70;
+      --text-xs:   #B0A4A8;
+      --r-xl:      22px;
+      --r-lg:      16px;
+      --r-pill:    999px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ────────────────────────────────────── */
+    nav {
+      height: 62px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+      background: var(--bg);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo {
+      font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 400; color: var(--text-soft);
+      text-decoration: none; transition: color .18s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-cta {
+      font-size: 0.78rem; font-weight: 500; color: var(--text);
+      text-decoration: none; background: var(--white);
+      border: none; padding: 9px 20px;
+      border-radius: var(--r-pill);
+      transition: background .18s;
+    }
+    .nav-cta:hover { background: var(--rose-pale); }
+    .nav-menu {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--white); border: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .nav-menu span {
+      display: block; width: 15px; height: 1.5px;
+      background: var(--text); border-radius: 2px;
+      transition: transform .28s cubic-bezier(.4,0,.2,1), opacity .2s;
+      transform-origin: center;
+    }
+    .nav-menu.is-open span:nth-child(1) {
+      transform: translateY(2.75px) rotate(45deg);
+    }
+    .nav-menu.is-open span:nth-child(2) {
+      transform: translateY(-2.75px) rotate(-45deg);
+    }
+
+    /* ── PAGE ───────────────────────────────────── */
+    .page { padding: 0 16px 28px; max-width: 1160px; margin: 0 auto; }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      position: relative;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      min-height: 400px;
+      margin-bottom: 12px;
+      background:
+        linear-gradient(105deg, rgba(237,227,219,0.97) 0%, rgba(237,227,219,0.88) 42%, rgba(217,196,202,0.55) 70%, rgba(201,168,180,0.3) 100%),
+        url('https://images.pexels.com/photos/3685523/pexels-photo-3685523.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover no-repeat;
+      display: flex; align-items: flex-end;
+      padding: 44px 44px 44px 44px;
+    }
+
+    .hero-text { max-width: 480px; position: relative; z-index: 2; }
+    .hero-h1 {
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 14px;
+    }
+    .hero-h1 span { color: var(--rose); font-style: italic; font-weight: 600; }
+    .hero-sub {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.75;
+      color: var(--text-soft); max-width: 360px; margin-bottom: 28px;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white); color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem; font-weight: 500;
+      padding: 11px 20px; border-radius: var(--r-pill);
+      border: none; text-decoration: none;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: box-shadow .2s;
+    }
+    .hero-btn:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.13); }
+    .hero-btn-circle {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--rose); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* stat card */
+    .hero-stat {
+      position: absolute; top: 32px; right: 32px; z-index: 3;
+      background: var(--white); border-radius: var(--r-lg);
+      padding: 20px 22px; min-width: 185px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    .hero-stat-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
+    .hero-stat-num {
+      font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1;
+      color: var(--text);
+    }
+    .hero-stat-plus { font-size: 1.4rem; font-weight: 600; color: var(--text); }
+    .hero-stat-arrow {
+      width: 22px; height: 22px; border-radius: 50%; border: 1px solid #E0DDD9;
+      display: flex; align-items: center; justify-content: center; margin-left: auto;
+      align-self: flex-start; flex-shrink: 0;
+    }
+    .hero-stat-label {
+      font-size: 0.72rem; font-weight: 300; line-height: 1.55; color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+    .hero-stat-dots { display: flex; }
+    .s-dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--white);
+    }
+    .s-dot:nth-child(1) { background: var(--blush); }
+    .s-dot:nth-child(2) { background: var(--rose-mid); margin-left: -8px; }
+    .s-dot:nth-child(3) { background: var(--rose); margin-left: -8px; }
+
+    /* pill tags */
+    .hero-pills {
+      position: absolute; bottom: 32px; right: 32px; z-index: 3;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white); border-radius: var(--r-pill);
+      padding: 8px 8px 8px 16px;
+      font-size: 0.78rem; font-weight: 500; color: var(--text);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .pill-arrow {
+      width: 22px; height: 22px; border-radius: 50%; background: #F0EDEA;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ── BENTO GRID ─────────────────────────────── */
+    .bento {
+      display: grid;
+      grid-template-columns: 29% 1fr 29%;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+
+    /* shared card base */
+    .bc {
+      border-radius: var(--r-xl); overflow: hidden;
+      position: relative; background: var(--white);
+    }
+
+    /* Card A: tall left, product photo */
+    .card-a {
+      grid-row: 1 / 3;
+      background:
+        linear-gradient(180deg, rgba(10,5,8,0.05) 0%, rgba(10,5,8,0.72) 100%),
+        url('https://images.pexels.com/photos/4041321/pexels-photo-4041321.jpeg?auto=compress&cs=tinysrgb&w=700') center/cover no-repeat;
+      min-height: 380px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 24px;
+    }
+    .card-a-arrow {
+      position: absolute; top: 18px; right: 18px;
+      width: 30px; height: 30px; border-radius: 50%; background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0.9;
+    }
+    .card-bottom-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-size: 0.7rem; font-weight: 500;
+      padding: 5px 14px; border-radius: var(--r-pill);
+      margin-bottom: 10px;
+    }
+    .card-a-title {
+      font-size: 1.55rem; font-weight: 700; line-height: 1.2; color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    /* Card B top: white text card */
+    .card-b-text {
+      background: var(--white);
+      padding: 28px 28px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 0;
+    }
+    .card-b-title {
+      font-size: 1.35rem; font-weight: 700; line-height: 1.25;
+      letter-spacing: -0.02em; color: var(--text);
+      margin-bottom: 10px;
+    }
+    .card-b-sub {
+      font-size: 0.8rem; font-weight: 300; line-height: 1.7; color: var(--text-soft);
+    }
+
+    /* Card B bottom: second image card */
+    .card-b-img {
+      background:
+        linear-gradient(180deg, rgba(10,5,8,0.04) 0%, rgba(92,45,62,0.75) 100%),
+        url('https://images.pexels.com/photos/3762875/pexels-photo-3762875.jpeg?auto=compress&cs=tinysrgb&w=900') center/cover no-repeat;
+      min-height: 200px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 22px 24px;
+    }
+    .card-b-img-arrow {
+      position: absolute; top: 14px; right: 14px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-b-img-title {
+      font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    /* Card C: tall right, dark rose */
+    .card-c {
+      grid-row: 1 / 3;
+      background:
+        linear-gradient(180deg, rgba(10,5,8,0.15) 0%, rgba(10,5,8,0.55) 100%),
+        url('https://images.pexels.com/photos/3685523/pexels-photo-3685523.jpeg?auto=compress&cs=tinysrgb&w=700') center/cover no-repeat;
+      min-height: 380px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px;
+    }
+    .card-c-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .card-c-num {
+      font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em;
+      color: var(--white); line-height: 1;
+    }
+    .card-c-sub { font-size: 0.68rem; font-weight: 400; color: rgba(255,255,255,0.6); margin-top: 3px; }
+    .card-c-arr {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card-c-bottom {}
+    .card-c-title {
+      font-size: 1.1rem; font-weight: 600; line-height: 1.3;
+      color: var(--white); margin-bottom: 14px;
+    }
+    .card-c-form { display: flex; gap: 6px; }
+    .card-c-input {
+      flex: 1; min-width: 0;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--r-pill); padding: 9px 14px;
+      color: var(--white); font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem; font-weight: 300; outline: none;
+    }
+    .card-c-input::placeholder { color: rgba(255,255,255,0.38); }
+    .card-c-input:focus { border-color: rgba(255,255,255,0.5); }
+    .card-c-btn {
+      background: var(--white); color: var(--rose);
+      font-family: 'Poppins', sans-serif; font-size: 0.7rem; font-weight: 600;
+      padding: 9px 14px; border-radius: var(--r-pill); border: none;
+      cursor: pointer; white-space: nowrap; transition: opacity .2s;
+    }
+    .card-c-btn:hover { opacity: 0.88; }
+
+    /* ── HOW IT WORKS ───────────────────────────── */
+    .section { max-width: 1160px; margin: 52px auto 0; padding: 0 16px; }
+    .section-head { margin-bottom: 24px; }
+    .section-tag {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--rose-mid); margin-bottom: 8px;
+    }
+    .section-h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2; color: var(--text);
+    }
+    .section-h2 span { color: var(--rose); font-style: italic; font-weight: 600; }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .step {
+      background: var(--white); border-radius: var(--r-xl); padding: 26px 22px;
+    }
+    .step-n {
+      font-size: 1.3rem; font-weight: 700; color: var(--blush);
+      letter-spacing: -0.03em; margin-bottom: 14px;
+    }
+    .step-t { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+    .step-b { font-size: 0.76rem; font-weight: 300; line-height: 1.7; color: var(--text-soft); }
+
+    /* ── ABOUT ──────────────────────────────────── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-top: 52px;
+    }
+    .about-left {
+      background: var(--rose); border-radius: var(--r-xl);
+      padding: 44px 36px; min-height: 300px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; overflow: hidden;
+    }
+    .about-left::before {
+      content: 'WJ'; position: absolute; top: -24px; right: -12px;
+      font-size: 9.5rem; font-weight: 800; letter-spacing: -0.06em;
+      color: rgba(255,255,255,0.06); line-height: 1; pointer-events: none;
+    }
+    .about-overline {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px;
+    }
+    .about-name {
+      font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.15; color: var(--white);
+    }
+    .about-role {
+      font-size: 0.76rem; font-weight: 300; color: rgba(255,255,255,0.42); margin-top: 6px;
+    }
+    .about-right {
+      background: var(--white); border-radius: var(--r-xl); padding: 40px 38px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-title {
+      font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.25; color: var(--text); margin-bottom: 16px;
+    }
+    .about-title span { color: var(--rose); font-style: italic; font-weight: 600; }
+    .about-body { font-size: 0.83rem; font-weight: 300; line-height: 1.85; color: var(--text-soft); }
+    .about-body p + p { margin-top: 11px; }
+    .about-sig {
+      font-size: 1rem; font-weight: 600; font-style: italic;
+      color: var(--rose); margin-top: 24px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      max-width: 1160px; margin: 48px auto 0;
+      padding: 22px 16px 40px;
+      border-top: 1px solid #DDD9D4;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-logo {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      text-decoration: none; letter-spacing: -0.01em;
+    }
+    footer p { font-size: 0.72rem; font-weight: 300; color: var(--text-xs); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 0.72rem; font-weight: 400; color: var(--text-xs);
+      text-decoration: none; transition: color .18s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── SCREENSHOT CAROUSEL ───────────────────── */
+    .car-section { max-width: 1160px; margin: 52px auto 0; padding: 0 16px; }
+    .car-card {
+      background: var(--white); border-radius: var(--r-xl);
+      padding: 48px 48px 40px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center;
+    }
+    .car-phone-wrap {
+      display: flex; justify-content: center;
+      animation: phoneFloat 4s ease-in-out infinite;
+    }
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+    .car-phone {
+      width: 272px;
+      background: #0D0B0C;
+      border-radius: 56px;
+      padding: 5px;
+      box-shadow:
+        0 0 0 1px #2a2626,
+        0 0 0 3px #0D0B0C,
+        0 44px 96px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .car-phone::before {
+      content: '';
+      position: absolute; right: -4px; top: 110px;
+      width: 3px; height: 64px;
+      background: #1e1a1c; border-radius: 0 3px 3px 0;
+    }
+    .car-phone::after {
+      content: '';
+      position: absolute; left: -4px; top: 90px;
+      width: 3px; height: 38px;
+      background: #1e1a1c; border-radius: 3px 0 0 3px;
+      box-shadow: 0 52px 0 #1e1a1c;
+    }
+    /* dynamic island lives inside the screen as an overlay */
+    .car-screen {
+      border-radius: 51px;
+      overflow: hidden;
+      background: #F5F0EB;
+      position: relative;
+    }
+    .car-dynamic-island {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      width: 96px; height: 30px;
+      background: #0D0B0C; border-radius: 22px;
+      z-index: 2; pointer-events: none;
+    }
+    .car-screen img {
+      width: 100%; display: block;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .car-screen img.slide-out { opacity: 0; transform: translateX(-18px); }
+    .car-screen img.slide-in  { opacity: 0; transform: translateX(18px); }
+    .car-info {}
+    .car-title {
+      font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.2; color: var(--text); margin: 10px 0 12px;
+    }
+    .car-body {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.78; color: var(--text-soft);
+      margin-bottom: 28px;
+    }
+    .car-nav { display: flex; align-items: center; gap: 10px; }
+    .car-btn {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--bg);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .18s;
+    }
+    .car-btn:hover { background: var(--blush); }
+    .car-dots { display: flex; gap: 7px; margin: 0 4px; }
+    .car-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--blush); border: none; cursor: pointer;
+      padding: 0; transition: background .22s, transform .22s;
+    }
+    .car-dot.active { background: var(--rose); transform: scale(1.25); }
+    .car-count { margin-left: auto; font-size: 0.72rem; font-weight: 500; color: var(--text-xs); }
+
+    /* ── STORES ─────────────────────────────────── */
+    .stores-section { max-width: 1160px; margin: 52px auto 0; padding: 0 16px; }
+    .stores-card {
+      background: var(--rose); border-radius: var(--r-xl);
+      padding: 52px 48px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 40px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .stores-card::before {
+      content: ''; position: absolute;
+      width: 420px; height: 420px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      right: -80px; bottom: -100px; pointer-events: none;
+    }
+    .stores-tag {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px;
+    }
+    .stores-title {
+      font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.15; color: var(--white); margin-bottom: 14px;
+    }
+    .stores-title span { font-style: italic; font-weight: 600; opacity: 0.8; }
+    .stores-sub {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.75;
+      color: rgba(255,255,255,0.52);
+    }
+    .stores-right { display: flex; flex-direction: column; gap: 12px; }
+    .store-badge {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--r-lg); padding: 14px 18px;
+      position: relative; opacity: 0.65;
+    }
+    .store-badge-logo { flex-shrink: 0; }
+    .store-badge-text { line-height: 1; }
+    .store-badge-small {
+      display: block; font-size: 0.6rem; font-weight: 400;
+      color: rgba(255,255,255,0.65); letter-spacing: 0.04em; margin-bottom: 3px;
+    }
+    .store-badge-name {
+      display: block; font-size: 1rem; font-weight: 600; color: var(--white);
+    }
+    .store-badge-chip {
+      position: absolute; top: 10px; right: 12px;
+      background: var(--blush); color: var(--rose);
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: var(--r-pill);
+    }
+
+    /* ── CONTACT FORM ───────────────────────────── */
+    .contact-section { max-width: 1160px; margin: 52px auto 0; padding: 0 16px; }
+    .contact-card {
+      background: var(--white); border-radius: var(--r-xl);
+      padding: 52px 48px;
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 56px; align-items: start;
+    }
+    .contact-left {}
+    .contact-title {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2; color: var(--text); margin: 10px 0 14px;
+    }
+    .contact-title span { color: var(--rose); font-style: italic; font-weight: 600; }
+    .contact-sub {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.78; color: var(--text-soft);
+      margin-bottom: 28px;
+    }
+    .contact-detail {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .contact-detail-item {
+      font-size: 0.78rem; font-weight: 400; color: var(--text-soft);
+    }
+    .contact-detail-item strong { font-weight: 600; color: var(--text); }
+    .contact-form { display: flex; flex-direction: column; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label {
+      font-size: 0.72rem; font-weight: 600; color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem; font-weight: 300;
+      color: var(--text);
+      background: var(--bg); border: 1.5px solid transparent;
+      border-radius: var(--r-lg); padding: 12px 16px;
+      outline: none; transition: border-color .2s, background .2s;
+      resize: none;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: var(--text-xs); }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--blush); background: var(--white);
+    }
+    .form-field textarea { min-height: 110px; }
+    .form-row-full { grid-column: span 2; }
+    .form-submit {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--rose); color: var(--white);
+      font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 600;
+      padding: 13px 28px; border-radius: var(--r-pill); border: none;
+      cursor: pointer; align-self: flex-start; transition: opacity .2s;
+    }
+    .form-submit:hover { opacity: 0.85; }
+    .form-submit-circle {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .form-note {
+      font-size: 0.7rem; font-weight: 300; color: var(--text-xs); margin-top: 4px;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    /* ── MOBILE MENU ────────────────────────────── */
+    @keyframes menuItemIn {
+      from { opacity: 0; transform: translateX(22px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes menuOverlayIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 200;
+      visibility: hidden; pointer-events: none;
+      /* delay hiding until close animation finishes */
+      transition: visibility 0s .42s;
+    }
+    .mobile-menu.open {
+      visibility: visible; pointer-events: all;
+      transition: visibility 0s;
+    }
+
+    .mobile-menu-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,18,24,0.45); backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    .mobile-menu.open .mobile-menu-overlay { opacity: 1; }
+
+    .mobile-menu-panel {
+      position: absolute; top: 0; right: 0;
+      width: min(320px, 88vw); height: 100%;
+      background: var(--white);
+      border-radius: var(--r-xl) 0 0 var(--r-xl);
+      padding: 28px 28px 40px;
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,0.12);
+      transform: translateX(100%);
+      transition: transform .42s cubic-bezier(.32,0,.18,1);
+    }
+    .mobile-menu.open .mobile-menu-panel { transform: translateX(0); }
+
+    .mobile-menu-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 40px;
+      opacity: 0;
+    }
+    .mobile-menu.open .mobile-menu-top {
+      animation: menuItemIn .32s ease .22s forwards;
+    }
+
+    .mobile-menu-logo {
+      font-size: 1.1rem; font-weight: 700; color: var(--text); text-decoration: none;
+    }
+    .mobile-menu-close {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--bg);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .18s;
+    }
+    .mobile-menu-close:hover { background: var(--rose-pale); }
+
+    .mobile-menu-links {
+      display: flex; flex-direction: column; gap: 4px; flex: 1;
+    }
+    .mobile-menu-links a {
+      font-size: 1.05rem; font-weight: 500; color: var(--text);
+      text-decoration: none; padding: 12px 0;
+      border-bottom: 1px solid var(--bg);
+      display: flex; align-items: center; justify-content: space-between;
+      opacity: 0;
+      transition: color .18s;
+    }
+    .mobile-menu-links a:hover { color: var(--rose); }
+    .mobile-menu-links a span {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mobile-menu.open .mobile-menu-links a:nth-child(1) { animation: menuItemIn .3s ease .28s forwards; }
+    .mobile-menu.open .mobile-menu-links a:nth-child(2) { animation: menuItemIn .3s ease .34s forwards; }
+    .mobile-menu.open .mobile-menu-links a:nth-child(3) { animation: menuItemIn .3s ease .40s forwards; }
+    .mobile-menu.open .mobile-menu-links a:nth-child(4) { animation: menuItemIn .3s ease .46s forwards; }
+    .mobile-menu.open .mobile-menu-links a:nth-child(5) { animation: menuItemIn .3s ease .52s forwards; }
+
+    .mobile-menu-cta {
+      display: block; background: var(--rose); color: var(--white);
+      text-align: center; font-weight: 600; font-size: 0.85rem;
+      padding: 14px; border-radius: var(--r-pill); text-decoration: none;
+      margin-top: 28px;
+      opacity: 0;
+    }
+    .mobile-menu.open .mobile-menu-cta { animation: menuItemIn .3s ease .60s forwards; }
+    .mobile-menu-cta:hover { filter: brightness(1.1); }
+
+    @media (max-width: 860px) {
+      .bento { grid-template-columns: 1fr 1fr; }
+      .card-a { grid-row: auto; min-height: 260px; }
+      .card-c { grid-row: auto; min-height: 260px; }
+      .card-b-text { grid-column: span 2; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .car-card { grid-template-columns: 1fr; gap: 32px; padding: 36px 28px; }
+      .car-phone-wrap { order: -1; }
+      .stores-card { grid-template-columns: 1fr; gap: 28px; padding: 40px 32px; }
+      .contact-card { grid-template-columns: 1fr; gap: 32px; padding: 40px 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .nav-links { display: none; }
+      .bento { grid-template-columns: 1fr; }
+      .card-b-text { grid-column: auto; }
+      .steps { grid-template-columns: 1fr; }
+      .page { padding: 0 12px 20px; }
+      .hero { padding: 28px 20px; min-height: 360px; }
+      .hero-stat { top: 18px; right: 18px; min-width: 155px; padding: 14px 16px; }
+      .hero-pills { bottom: 18px; right: 18px; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .car-section, .stores-section, .contact-section { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-overlay" onclick="closeMenu()"></div>
+    <div class="mobile-menu-panel">
+      <div class="mobile-menu-top">
+        <a href="#" class="mobile-menu-logo">Windy</a>
+        <button class="mobile-menu-close" onclick="closeMenu()" aria-label="Close menu">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1L11 11M11 1L1 11" stroke="#1A1218" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="#features" onclick="closeMenu()">Features <span><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a href="#preview" onclick="closeMenu()">Screenshots <span><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a href="#how" onclick="closeMenu()">How it works <span><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a href="#about" onclick="closeMenu()">About <span><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a href="#contact" onclick="closeMenu()">Contact <span><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+      <a href="#notify" class="mobile-menu-cta" onclick="closeMenu()">Get notified at launch</a>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Windy</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#preview">Screenshots</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="#notify" class="nav-cta">Get notified</a>
+      <button class="nav-menu" aria-label="Menu" onclick="openMenu()">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+      <!-- stat card -->
+      <div class="hero-stat">
+        <div class="hero-stat-row">
+          <span class="hero-stat-num">6</span>
+          <span class="hero-stat-plus">+</span>
+          <span class="hero-stat-arrow">
+            <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#1A1218" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="hero-stat-label">Skin factors tracked daily across sleep, cycle, hydration and more</div>
+        <div class="hero-stat-dots">
+          <div class="s-dot"></div><div class="s-dot"></div><div class="s-dot"></div>
+        </div>
+      </div>
+
+      <!-- pill tags -->
+      <div class="hero-pills">
+        <div class="pill-tag">
+          Skin Mood
+          <span class="pill-arrow">
+            <svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="pill-tag">
+          Hydration
+          <span class="pill-arrow">
+            <svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="pill-tag">
+          Ask Windy
+          <span class="pill-arrow">
+            <svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#7A6C70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <h1 class="hero-h1">Your skin has<br/>a mood <span>today.</span><br/>Let's listen.</h1>
+        <p class="hero-sub">
+          Windy connects your sleep, hydration, and cycle to understand your skin on its own terms and tell you exactly what it needs.
+        </p>
+        <a href="#notify" class="hero-btn">
+          Get notified at launch
+          <span class="hero-btn-circle">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BENTO -->
+    <div id="features" class="bento">
+
+      <!-- Card A: tall left -->
+      <div class="bc card-a">
+        <div class="card-a-arrow">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="#1A1218" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="card-bottom-pill">Daily check-in</span>
+        <h3 class="card-a-title">Your skin,<br/>understood</h3>
+      </div>
+
+      <!-- Card B top: text -->
+      <div class="bc card-b-text">
+        <h3 class="card-b-title">Skin care that truly knows you by name</h3>
+        <p class="card-b-sub">Windy reads your patterns over time and connects your habits to your skin's honest state. Sleep, hydration, hormones and all.</p>
+      </div>
+
+      <!-- Card C: tall right -->
+      <div id="notify" class="bc card-c">
+        <div class="card-c-top">
+          <div>
+            <div class="card-c-num">Soon</div>
+            <div class="card-c-sub">App Store and Google Play</div>
+          </div>
+          <span class="card-c-arr">
+            <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <div class="card-c-bottom">
+          <div class="card-c-title">Be the first to know when Windy lands</div>
+          <form class="card-c-form" onsubmit="handleNotify(event)">
+            <input class="card-c-input" type="email" placeholder="Enter your email" required />
+            <button type="submit" class="card-c-btn">Notify me</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Card B bottom: second image -->
+      <div class="bc card-b-img">
+        <div class="card-b-img-arrow">
+          <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="card-bottom-pill">Routine planner</span>
+        <h3 class="card-b-img-title">For your<br/>skin today</h3>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCREENSHOTS CAROUSEL -->
+  <div class="car-section" id="preview">
+    <div class="section-head" style="margin-bottom:24px;">
+      <p class="section-tag">Inside Windy</p>
+      <h2 class="section-h2">See it in <span>action</span></h2>
+    </div>
+    <div class="car-card">
+      <div class="car-phone-wrap">
+        <div class="car-phone">
+          <div class="car-screen">
+            <div class="car-dynamic-island"></div>
+            <img src="screenshots/screen 1.png" alt="Windy daily check-in" id="car-img" />
+          </div>
+        </div>
+      </div>
+      <div class="car-info">
+        <p class="section-tag" id="car-tag">Daily Check-in</p>
+        <h3 class="car-title" id="car-title">Your skin mood, every morning</h3>
+        <p class="car-body" id="car-body">Windy reads your sleep, hydration, and cycle to give your skin a name for how it is feeling today. Clear, honest, and always personal.</p>
+        <div class="car-nav">
+          <button class="car-btn" onclick="carSlide(-1)" aria-label="Previous">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M7 2L3 5L7 8" stroke="#1A1218" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="car-dots">
+            <button class="car-dot active" onclick="carGo(0)"></button>
+            <button class="car-dot" onclick="carGo(1)"></button>
+          </div>
+          <button class="car-btn" onclick="carSlide(1)" aria-label="Next">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 2L7 5L3 8" stroke="#1A1218" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="car-count" id="car-count">1 / 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="how" class="section">
+    <div class="section-head">
+      <p class="section-tag">How it works</p>
+      <h2 class="section-h2">A gentle daily <span>ritual</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-t">Check in every morning</div>
+        <p class="step-b">Tell Windy how you slept, what you drank, and where you are in your cycle. Under thirty seconds.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-t">Windy reads your patterns</div>
+        <p class="step-b">Over days and weeks, Windy finds connections between your habits and your skin's honest state.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-t">Receive personal guidance</div>
+        <p class="step-b">Plain language, specific advice grounded in your real data and not a generic skincare article.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-t">Your routine evolves with you</div>
+        <p class="step-b">Windy remembers, adapts, and makes sure what you do for your skin actually works for your skin.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section">
+    <div class="about-grid">
+      <div class="about-left">
+        <p class="about-overline">Behind Windy</p>
+        <div class="about-name">Wiame<br/>Jawahir</div>
+        <div class="about-role">Creator of Windy</div>
+      </div>
+      <div class="about-right">
+        <p class="section-tag">The story</p>
+        <h2 class="about-title">Made for skin that <span>deserves to be understood</span></h2>
+        <div class="about-body">
+          <p>I built Windy because I was tired of advice that was never made for my skin, my cycle, or my life. Windy is meant to feel like a thoughtful friend who remembers what you told them and never talks over you.</p>
+          <p>Every feature was built around a single question: does this make someone feel more at home in their own skin?</p>
+        </div>
+        <div class="about-sig">Wiame Jawahir</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORES / COMING SOON -->
+  <div class="stores-section">
+    <div class="stores-card">
+      <div class="stores-left">
+        <p class="stores-tag">Available soon</p>
+        <h2 class="stores-title">Windy is coming<br/>to your <span>phone</span></h2>
+        <p class="stores-sub">We are putting the final touches on the app. Download it soon on App Store and Google Play. One gentle ping when it is ready.</p>
+      </div>
+      <div class="stores-right">
+        <!-- Apple App Store -->
+        <div class="store-badge">
+          <div class="store-badge-logo">
+            <svg width="28" height="34" viewBox="0 0 28 34" fill="none">
+              <path d="M23.09 18.06c-.04-3.96 3.24-5.87 3.38-5.96-1.84-2.69-4.71-3.06-5.73-3.1-2.43-.25-4.75 1.44-5.99 1.44-1.24 0-3.15-1.41-5.18-1.37-2.66.04-5.12 1.56-6.49 3.94-2.78 4.82-.71 11.94 1.99 15.84 1.33 1.91 2.91 4.05 4.98 3.97 2-.08 2.75-1.29 5.17-1.29 2.41 0 3.1 1.29 5.21 1.25 2.16-.04 3.52-1.94 4.84-3.86 1.54-2.21 2.17-4.36 2.2-4.47-.05-.02-4.34-1.67-4.38-6.39z" fill="white"/>
+              <path d="M19.1 6.18c1.1-1.34 1.85-3.2 1.65-5.05-1.59.06-3.52 1.06-4.66 2.38-1.02 1.18-1.92 3.08-1.68 4.89 1.77.14 3.58-.9 4.69-2.22z" fill="white"/>
+            </svg>
+          </div>
+          <div class="store-badge-text">
+            <span class="store-badge-small">Download on the</span>
+            <span class="store-badge-name">App Store</span>
+          </div>
+          <span class="store-badge-chip">Soon</span>
+        </div>
+        <!-- Google Play -->
+        <div class="store-badge">
+          <div class="store-badge-logo">
+            <svg width="28" height="31" viewBox="0 0 28 31" fill="none">
+              <path d="M1.5 0.7C1.1 1.1 0.9 1.7 0.9 2.5v25.9c0 .8.2 1.4.6 1.8l.1.1 14.5-14.5v-.3L1.5 0.7z" fill="rgba(255,255,255,0.8)"/>
+              <path d="M20.9 20.7l-4.8-4.9v-.3l4.8-4.8.1.1 5.7 3.2c1.6.9 1.6 2.4 0 3.4l-5.8 3.3z" fill="rgba(255,255,255,0.65)"/>
+              <path d="M21 20.6L16.1 15.7 1.5 30.3c.5.6 1.4.6 2.4.1L21 20.6z" fill="rgba(255,255,255,0.7)"/>
+              <path d="M21 10.9L3.9.6C2.9.1 2 .1 1.5.7L16.1 15.3l4.9-4.4z" fill="rgba(255,255,255,0.75)"/>
+            </svg>
+          </div>
+          <div class="store-badge-text">
+            <span class="store-badge-small">Get it on</span>
+            <span class="store-badge-name">Google Play</span>
+          </div>
+          <span class="store-badge-chip">Soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="contact-section" id="contact">
+    <div class="contact-card">
+      <div class="contact-left">
+        <p class="section-tag">Get in touch</p>
+        <h2 class="contact-title">Say hello or<br/><span>stay in the loop</span></h2>
+        <p class="contact-sub">Have a question, a thought, or just want to know when Windy launches? We read every message and reply to every one.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-item"><strong>Creator</strong> &nbsp; Wiame Jawahir</div>
+          <div class="contact-detail-item"><strong>Email</strong> &nbsp; boukiizz2016@gmail.com</div>
+          <div class="contact-detail-item"><strong>App</strong> &nbsp; Coming soon to iOS and Android</div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <form class="contact-form" onsubmit="handleContact(event)">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="c-name">Name</label>
+              <input id="c-name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-field">
+              <label for="c-email">Email</label>
+              <input id="c-email" type="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="c-subject">Subject</label>
+            <input id="c-subject" type="text" placeholder="What is this about?" />
+          </div>
+          <div class="form-field">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" placeholder="Tell us anything..." required></textarea>
+          </div>
+          <div>
+            <button type="submit" class="form-submit">
+              Send message
+              <span class="form-submit-circle">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H3.5M8 2V6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <p class="form-note" id="form-note">We reply within 24 hours.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">Windy</a>
+    <p>2025 Windy. All rights reserved. Designed by Wiame Jawahir.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="mailto:boukiizz2016@gmail.com">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Notify form ── */
+    function handleNotify(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'You are on the list';
+      btn.style.background = 'var(--rose-pale)';
+      btn.style.color = 'var(--rose)';
+      e.target.querySelector('input').value = '';
+    }
+
+    /* ── Carousel ── */
+    const slides = [
+      {
+        img: 'screenshots/screen 1.png',
+        alt: 'Windy daily check-in',
+        tag: 'Daily Check-in',
+        title: 'Your skin mood, every morning',
+        body: 'Windy reads your sleep, hydration, and cycle to give your skin a name for how it is feeling today. Clear, honest, and always personal.'
+      },
+      {
+        img: 'screenshots/screen 2.png',
+        alt: 'Windy beauty shop',
+        tag: 'The Shop',
+        title: 'A shop that feels personal',
+        body: 'Products curated for your skin type, your concerns, and what your skin actually needs right now. Not a generic bestseller list.'
+      }
+    ];
+    let current = 0;
+    let autoTimer = null;
+
+    function carRender(dir = 1) {
+      const s = slides[current];
+      const img = document.getElementById('car-img');
+
+      /* slide image out */
+      img.classList.add('slide-out');
+
+      setTimeout(() => {
+        img.src = s.img; img.alt = s.alt;
+        img.classList.remove('slide-out');
+        img.classList.add('slide-in');
+        /* force reflow so transition fires */
+        img.getBoundingClientRect();
+        img.classList.remove('slide-in');
+      }, 300);
+
+      /* update text with a stagger fade */
+      ['car-tag','car-title','car-body','car-count'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => {
+          if (id === 'car-tag')   el.textContent = s.tag;
+          if (id === 'car-title') el.textContent = s.title;
+          if (id === 'car-body')  el.textContent = s.body;
+          if (id === 'car-count') el.textContent = (current + 1) + ' / ' + slides.length;
+          el.style.transition = 'opacity .3s ease, transform .3s ease';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, 160 + i * 50);
+      });
+
+      document.querySelectorAll('.car-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function carSlide(dir) {
+      current = (current + dir + slides.length) % slides.length;
+      carRender(dir);
+      resetAuto();
+    }
+    function carGo(i) {
+      const dir = i > current ? 1 : -1;
+      current = i;
+      carRender(dir);
+      resetAuto();
+    }
+    function resetAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => carSlide(1), 4000);
+    }
+    resetAuto();
+
+    /* ── Contact form ── */
+    function handleContact(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      const note = document.getElementById('form-note');
+      btn.textContent = 'Message sent';
+      btn.style.background = '#4a7c5a';
+      note.textContent = 'Thank you! We will get back to you soon.';
+      e.target.reset();
+    }
+
+    /* ── Mobile menu ── */
+    const menuBtn = document.querySelector('.nav-menu');
+    function openMenu() {
+      document.getElementById('mobile-menu').classList.add('open');
+      menuBtn.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      document.getElementById('mobile-menu').classList.remove('open');
+      menuBtn.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  </script>
+</body>
+</html>
